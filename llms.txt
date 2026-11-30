@@ -38,6 +38,6 @@
 - [Home](https://rgwebd.github.io/mcalpindental-demo/): overview, interactive service arch, reviews
 - [Services](https://rgwebd.github.io/mcalpindental-demo/services.html): all services by category
 - [Dr. Ryan McAlpin](https://rgwebd.github.io/mcalpindental-demo/dr-ryan-mcalpin.html): biography and education
-- [Patients](https://rgwebd.github.io/mcalpindental-demo/patients.html): forms, payments, 7 AM appointments, infection control
+- [Patients](https://rgwebd.github.io/mcalpindental-demo/patients.html): requesting a time, payments, 7 AM appointments, infection control
 - [Reviews](https://rgwebd.github.io/mcalpindental-demo/reviews.html): Google reviews and website testimonials, verbatim
 - [Contact](https://rgwebd.github.io/mcalpindental-demo/contact.html): phone, email, map, appointment request, FAQ

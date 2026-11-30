@@ -16,8 +16,6 @@ FB='https://www.facebook.com/100053518544287'
 DIR='https://www.google.com/maps/dir/?api=1&destination=McAlpin+Dental+Group%2C+1563+Kingsley+Ave+%23107%2C+Orange+Park%2C+FL+32073'
 MAPEMBED='https://www.google.com/maps?q=McAlpin+Dental+Group,+1563+Kingsley+Ave+%23107,+Orange+Park,+FL+32073&z=16&output=embed'
 PAY='https://bestcardteam.com/Payments/?Profile=mcalpindentalWEB'
-FORM_NEW='https://mcalpindental.com/wp-content/uploads/2019/02/McAlpin_NewPatientForms.pdf'
-FORM_UPD='https://mcalpindental.com/wp-content/uploads/2019/02/McAlpinForm_MedicalUpdate.pdf'
 APPT='contact.html#appointment'
 RATING='5.0'; NREV=262
 
@@ -119,7 +117,7 @@ GREV=[ # Google, verbatim, checked 2026-11-29
  ('K K','2 months ago','Dr. Ryan and his staff are the best!  My family and I have been going to McAlpin Dental for years.  One of the best dentist in Orange Park!'),
  ('DJ7Semi','a month ago','Phenomenal experience with Dr McAlpin and his high speed team. Clean and polished facility too! Definitely recommend without question!'),
 ]
-SNIPS=['Best staff, dentistry and service in the area.','It’s also brand new, super clean office space with brand new equipment.','Love love love this place and the staff can’t wait to go back!']
+SNIPS=['Best staff, dentistry and service in the area.','Love love love this place and the staff can’t wait to go back!']
 OLDREV=[ # testimonials published on mcalpindental.com/testimonials (source label as shown there)
  ('Pam W.','Facebook','These people are like family to me. Everyone is so nice and thoughtful. I receive very good dental care and Dr Ryan is awesome!'),
  ('Pamela J','Google','I have a been a patient of Dr. McAlpin\'s for several years.  I cannot say enough positive things about this practice.  Dr. McAlpin and his staff are are genuinely concerned with giving their patients the very best dental care.  They are also some of the most kind and caring people one would ever want to meet, making their patients feel comfortable and respected.  I would recommend this practice to anyone.'),
@@ -138,7 +136,7 @@ FAQ=[
  ('Where is McAlpin Dental Group?','Our office is at 1563 Kingsley Ave, Suite 107, Orange Park, FL 32073, in the Kingsley on the Hill office park between Park Ave. and Blanding Blvd. It is convenient to Eagle Harbor, Pace Island and Fleming Island, and only minutes from I-295.'),
  ('How do I make an appointment?',f'Call {PHONE}, or send an appointment request with your preferred days and time and the team will get back to you to confirm availability.'),
  ('Do you offer early appointments?','Yes. The practice is now offering 7 AM appointments. Call to ask about availability.'),
- ('Can I fill out my paperwork before my visit?','Yes. Download the new patient forms or the existing patient medical update form, print and fill them out at home, and hand them to the receptionist when you sign in.'),
+ ('Can I fill out my paperwork before my visit?',f'Please call the office at {PHONE} for new-patient paperwork before your visit.'),
  ('Can I pay my bill online?','Yes. Use the secure online payment page. Touchless payment, including Apple Pay and contactless cards, is also accepted in the office.'),
  ('I get nervous at the dentist. What are my options?','Dr. Ryan has a special focus on helping patients overcome dental fears and anxiety. The practice offers nitrous oxide sedation and anti-anxiety oral sedation. Ask which option fits you.'),
  ('Do you see veterans through the VA?','Yes. Alongside private patients, Dr. Ryan and his team serve veterans through the Department of Veterans Affairs (VA).'),
@@ -159,7 +157,7 @@ def head(fn,title,desc,crumb=None,extra_ld=None,ogimg='assets/og-image.jpg'):
     lds=''.join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in ld)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0C1E3C"><meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0C1E3C"><meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}{ogimg}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}{ogimg}">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -183,7 +181,7 @@ def footer():
 <div><h4>Visit</h4><ul><li><a href="{DIR}" rel="noopener">{ST}<br>{CITY}</a></li><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Hours: please call to confirm<br>Now offering 7 AM appointments</li><li><a href="{FB}" rel="noopener">Facebook</a> · <a href="{GMAPS}" rel="noopener">Google</a></li></ul></div>
 </div><div class="base"><span>© <span data-year>2026</span> {NAME}, P.A. · Orange Park, FL</span><span>Design preview by <a href="https://github.com/RGWebD">RGWebD</a></span></div></div></footer>
 <div class="mbar" aria-label="Quick actions"><a class="btn pri" href="{TEL}">{ic('phone')}Call</a><a class="btn lite" href="{APPT}">{ic('cal')}Request visit</a></div>
-<div class="demo" role="note">Design preview by RGWebD <button aria-label="Dismiss preview note">×</button></div>
+<div class="demo" role="note"><span>Design preview · RGWebD</span><button aria-label="Dismiss preview note">×</button></div>
 <script src="assets/script.js" defer></script></body></html>'''
 def page(fn,title,desc,body,crumb=None,ld=None,intro=''):
     return head(fn,title,desc,crumb,ld)+'<body>'+intro+navbar(fn)+'<main id="main">'+body+'</main>'+footer()
@@ -201,7 +199,7 @@ LD_BIZ={'@context':'https://schema.org','@type':'Dentist','@id':BASE+'#practice'
  'address':{'@type':'PostalAddress','streetAddress':'1563 Kingsley Ave, Suite 107','addressLocality':'Orange Park','addressRegion':'FL','postalCode':'32073','addressCountry':'US'},
  'geo':{'@type':'GeoCoordinates','latitude':30.1660592,'longitude':-81.7296653},'hasMap':GMAPS,
  'areaServed':['Orange Park','Eagle Harbor','Pace Island','Fleming Island','Clay County, FL'],
- 'sameAs':[GMAPS,FB,'https://mcalpindental.com/'],'medicalSpecialty':'Dentistry','isAcceptingNewPatients':True,
+ 'sameAs':[GMAPS,FB,'https://mcalpindental.com/'],'medicalSpecialty':'Dentistry',
  'paymentAccepted':'Online payment, Apple Pay, contactless cards',
  'aggregateRating':{'@type':'AggregateRating','ratingValue':RATING,'reviewCount':NREV,'bestRating':'5','worstRating':'1'},
  'review':[{'@type':'Review','author':{'@type':'Person','name':n},'reviewRating':{'@type':'Rating','ratingValue':5,'bestRating':5},'reviewBody':t,'publisher':{'@type':'Organization','name':'Google'}} for n,a,t in GREV],
@@ -273,7 +271,7 @@ home=f'''
 <section class="sec"><div class="wrap"><div class="kick" data-r>Explore</div><h2 data-r>Get to know <em class="a">McAlpin Dental.</em></h2>
 <div class="grid4 tzs" style="margin-top:34px" data-r>
 <a class="tz" href="dr-ryan-mcalpin.html">{pic('dr-ryan-portrait','Portrait of Dr. Ryan McAlpin in gray scrubs')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Meet the doctor</span><h3>Dr. Ryan McAlpin</h3><p>UF-trained, Orange Park born and raised.</p><span class="go">Read his story →</span></div></a>
-<a class="tz" href="patients.html">{pic('suite-107-lobby','The waiting area at Suite 107 with an octagonal mirror, a potted palm and the suite door')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Patients</span><h3>Forms &amp; payments</h3><p>Print forms ahead and pay online.</p><span class="go">Patient info →</span></div></a>
+<a class="tz" href="patients.html">{pic('suite-107-lobby','The waiting area at Suite 107 with an octagonal mirror, a potted palm and the suite door')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Patients</span><h3>Patient info</h3><p>Request a time and pay online.</p><span class="go">Patient info →</span></div></a>
 <a class="tz gfx" href="reviews.html"><div class="big">{RATING}{stars(5.0)}</div><div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Reviews</span><h3>{NREV} Google reviews</h3><p>Plus 12 testimonials from their site.</p><span class="go">Read them →</span></div></a>
 <a class="tz" href="contact.html">{pic('kingsley-sign','The Kingsley on the Hill office park sign listing McAlpin Dental')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Visit</span><h3>Find Suite 107</h3><p>Kingsley Ave, between Park Ave. and Blanding Blvd.</p><span class="go">Map &amp; directions →</span></div></a>
 </div></div></section>
@@ -330,25 +328,25 @@ DR_LD=[{'@context':'https://schema.org','@type':'Person','@id':BASE+'dr-ryan-mca
  'memberOf':{'@type':'Organization','name':'Clay County Dental Society','description':'Past president'}}]
 
 # ================= PATIENTS =================
-patients=phero('Patient information','Everything you need <em class="a">before you arrive.</em>','Help speed up your visit: print your forms at home, pay securely online and book an early appointment that fits your day.',
+patients=phero('Patient information','Everything you need <em class="a">before you arrive.</em>','Request a time that fits your day, pay securely online and ask about early 7 AM appointments.',
  f'<div class="frame tall" data-r="zoom">{pic("team-seated","The McAlpin Dental team ready to welcome patients",eager=True,attrs="style=\"object-position:45% 40%\"")}</div>','Patients')+f'''
-<section class="sec"><div class="wrap grid2" style="align-items:start"><div data-r="left"><div class="kick">Patient forms</div><h2>Save time. <em class="a">Fill them out at home.</em></h2><p class="lead">Print the forms and fill them out at your leisure. When you come in, hand them to the receptionist when you sign in and there will be no need to fill out more paperwork.</p>
-<div style="display:grid;gap:14px;margin-top:26px"><a class="dl" href="{FORM_NEW}" rel="noopener"><span class="pdf">PDF</span><span><b>New patient forms</b><span>Download, print and bring them to your first visit</span></span></a><a class="dl" href="{FORM_UPD}" rel="noopener"><span class="pdf">PDF</span><span><b>Existing patient forms</b><span>Medical update form for returning patients</span></span></a></div></div>
-<div data-r="right"><div class="kick">How a visit comes together</div><h2>Four easy steps.</h2>
+<section class="sec"><div class="wrap grid2" style="align-items:start"><div data-r="left"><div class="kick">New patients</div><h2>Getting started <em class="a">is easy.</em></h2><p class="lead">Call the office to book and ask about new-patient paperwork, or send a request with your preferred days and time of day. The team will get back to you as soon as possible to confirm availability.</p>
+<div class="ctas" style="margin-top:26px"><a class="btn pri" href="{TEL}">{ic('phone')}Call to book: {PHONE}</a><a class="btn ghost" href="{APPT}">{ic('cal')}Request a time</a></div></div>
+<div data-r="right"><div class="kick">How a visit comes together</div><h2>Four simple steps.</h2>
 <div class="tl"><span class="bar" aria-hidden="true"></span>
 <div class="st" data-n="1"><h3>Call or request a time</h3><p>Call {PHONE} or send a request with your preferred days and time of day. The team gets back to you to confirm.</p></div>
-<div class="st" data-n="2"><h3>Print your forms</h3><p>New patients download the new patient forms; returning patients the medical update.</p></div>
+<div class="st" data-n="2"><h3>Ask about paperwork</h3><p>New patients can call the office for new-patient paperwork before the visit.</p></div>
 <div class="st" data-n="3"><h3>Visit Suite 107</h3><p>1563 Kingsley Ave in Orange Park, between Park Ave. and Blanding Blvd., minutes from I-295.</p></div>
 <div class="st" data-n="4"><h3>Pay your way</h3><p>Pay securely online, or use touchless payment in the office.</p></div>
 </div></div></div></section>
 <section class="sec" style="background:#EAF2EE"><div class="wrap grid2"><div data-r="left"><div class="cmp"><img src="assets/img/suite-107-lobby.webp" width="1170" height="1514" alt="Photo of the Suite 107 waiting area" loading="lazy"><img class="top" src="assets/img/suite-107-lobby-lines.webp" width="1170" height="1514" alt="Line drawing traced from the same waiting area photo" loading="lazy"><div class="h"><span class="k">⇆</span></div><span class="tg l">Sketch</span><span class="tg r">Photo</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the line sketch and the photo of the waiting area"></div></div>
-<div data-r="right"><div class="kick">Step inside</div><h2>Our <em class="a">new office</em> on Kingsley Ave.</h2><p class="lead">The practice’s new home is Suite 107 at 1563 Kingsley Ave. One Google reviewer put it simply:</p><p class="pull" style="font-size:clamp(22px,2.4vw,30px)">“It’s also brand new, super clean office space with brand new equipment.”</p><p>Drag the handle to reveal the waiting area. The sketch is traced from the same photo.</p></div></div></section>
+<div data-r="right"><div class="kick">Step inside</div><h2>Step into <em class="a">Suite 107.</em></h2><p class="lead">McAlpin Dental Group is in Suite 107 at 1563 Kingsley Ave in Orange Park, between Park Ave. and Blanding Blvd.</p><p>Drag the handle to reveal the waiting area. The sketch is traced from the same photo.</p></div></div></section>
 <section class="sec"><div class="wrap"><div class="kick" data-r>Good to know</div><h2 data-r>Payments, early hours <em class="a">&amp; safety.</em></h2><div class="grid3" style="margin-top:34px">
 <article class="card" data-r data-tilt><div class="ic">{ic('card')}</div><h3>Secure online payments</h3><p>Pay your balance any time on the practice’s secure payment page. Touchless pay, including Apple Pay and contactless cards, is accepted in the office.</p><p style="margin-top:16px"><a class="btn blue" href="{PAY}" rel="noopener">{ic('card')}Make a payment</a></p></article>
 <article class="card" data-r data-tilt><div class="ic">{ic('sun')}</div><h3>7 AM appointments</h3><p>Now offering 7 AM appointments. Please call to confirm current office hours and availability.</p><p style="margin-top:16px"><a class="btn pri" href="{TEL}">{ic('phone')}{PHONE}</a></p></article>
 <article class="card" data-r data-tilt><div class="ic">{ic('shield')}</div><h3>Infection control</h3><p>Infection control has always been a top priority. The office follows recommendations from the American Dental Association (ADA), the CDC and OSHA, and stays current on new guidance.</p></article>
 </div><div class="notice" style="margin-top:28px" data-r><span aria-hidden="true">ℹ️</span><span>Questions about insurance or the cost of a treatment? Call the office at <a href="{TEL}">{PHONE}</a>. The team can answer for your specific plan and visit.</span></div></div></section>
-'''+ctaband('New to McAlpin Dental? <em class="a">Welcome.</em>','Book your first visit by phone or send an appointment request online.','WELCOME')
+'''+ctaband('New to McAlpin Dental? <em class="a">Welcome.</em>','Call the office to book your first visit, or send a request with the times that suit you.','WELCOME')
 
 # ================= REVIEWS =================
 mas=''.join(f'<figure data-r><blockquote>{e(t)}</blockquote><figcaption><span>{e(n)}<small>{a}</small></span>{stars(5,"lt")}<span class="src">Google</span></figcaption></figure>' for n,a,t in GREV)
@@ -366,7 +364,7 @@ def pills(name,opts,typ='checkbox'):
     return '<div class="pills">'+''.join(f'<label><input type="{typ}" name="{name}" value="{o}"><span>{o}</span></label>' for o in opts)+'</div>'
 faq_html=''.join(f'<details data-r><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQ)
 FAQ_LD=[{'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in FAQ]}]
-contact=phero('Contact &amp; directions','Find us on <em class="a">Kingsley Ave.</em>','Our new office is at 1563 Kingsley Ave, Suite 107, conveniently located between Park Ave. and Blanding Blvd., and only minutes from I-295.',
+contact=phero('Contact &amp; directions','Find us on <em class="a">Kingsley Ave.</em>','Our office is at 1563 Kingsley Ave, Suite 107, conveniently located between Park Ave. and Blanding Blvd., and only minutes from I-295.',
  f'<div class="frame tall" data-r="zoom">{pic("suite-107-lobby","Waiting area at Suite 107 with the suite door and an octagonal mirror",eager=True)}</div>','Contact',
  f'<div class="ctas" style="margin-top:26px"><a class="btn pri" href="{TEL}">{ic("phone")}Call {PHONE}</a><a class="btn ghost" href="{DIR}" rel="noopener">{ic("pin")}Directions</a></div>')+f'''
 <section class="sec"><div class="wrap grid2" style="align-items:start">
@@ -384,7 +382,7 @@ contact=phero('Contact &amp; directions','Find us on <em class="a">Kingsley Ave.
 <p class="note">Look for the Kingsley on the Hill sign on Kingsley Ave. Photo from the practice’s Google listing; other tenants blurred.</p></div>
 </div></section>
 <section class="sec" id="appointment" style="background:#EAF2EE;scroll-margin-top:90px"><div class="wrap grid2" style="align-items:start">
-<div data-r="left"><div class="kick">Request an appointment</div><h2>Tell us when <em class="a">works for you.</em></h2><p class="lead">Share your preferred days and time of day, and the team will get back to you as soon as possible to confirm availability.</p>
+<div data-r="left"><div class="kick">Request an appointment</div><h2>Tell us what time <em class="a">works for you.</em></h2><p class="lead">Share your preferred days and time of day, and the team will get back to you as soon as possible to confirm availability.</p>
 <div class="notice" style="margin-top:20px"><span aria-hidden="true">✉️</span><span>Sending opens your email app with the details filled in, addressed to {EMAIL}. Prefer to talk? Call <a href="{TEL}">{PHONE}</a>.</span></div>
 </div>
 <form class="form" id="apptForm" data-r="right" novalidate>
@@ -406,7 +404,7 @@ PAGES=[
  ('index.html','McAlpin Dental Group | Family Dentist in Orange Park, FL','Calm, caring family dentistry from Dr. Ryan McAlpin in Orange Park, FL. 5.0 stars from 262 Google reviews. Cleanings, crowns, Invisalign, sedation and more. Call (904) 269-1048.',home,None,None,INTRO),
  ('services.html','Dental Services in Orange Park, FL | McAlpin Dental Group',f'All {NS} services at McAlpin Dental Group: cleanings, gum treatments, sedation, crowns, bridges, root canals, implants, veneers, whitening, Invisalign, laser therapy and TMJ Botox.',services,'Services',None,''),
  ('dr-ryan-mcalpin.html','Meet Dr. Ryan McAlpin | Orange Park Dentist | McAlpin Dental','Dr. Ryan McAlpin was born and raised in Orange Park, earned his Doctorate of Dental Medicine at the University of Florida in 2008 and is a past president of the Clay County Dental Society.',dr,'Dr. Ryan McAlpin',DR_LD,''),
- ('patients.html','Patient Forms, Payments & 7 AM Appointments | McAlpin Dental','Download new patient forms, pay your bill securely online and book a 7 AM appointment at McAlpin Dental Group in Orange Park, FL.',patients,'Patients',None,''),
+ ('patients.html','Patient Info, Payments & 7 AM Appointments | McAlpin Dental','Request an appointment time, pay your bill securely online and ask about 7 AM appointments at McAlpin Dental Group in Orange Park, FL.',patients,'Patients',None,''),
  ('reviews.html','Reviews | 5.0 Stars from 262 Google Reviews | McAlpin Dental','Read what patients say about Dr. Ryan McAlpin and the McAlpin Dental Group team: 5.0 stars from 262 Google reviews, quoted word for word.',reviews,'Reviews',None,''),
  ('contact.html','Contact & Directions | McAlpin Dental Group, Orange Park FL','McAlpin Dental Group, 1563 Kingsley Ave, Suite 107, Orange Park, FL 32073. Call (904) 269-1048 or request an appointment online. Map, directions and FAQ.',contact,'Contact',FAQ_LD,''),
 ]
@@ -442,7 +440,7 @@ p404=p404.replace('<head>',f'<head><base href="{REPO}">',1)
 - [Home]({BASE}): overview, interactive service arch, reviews
 - [Services]({BASE}services.html): all services by category
 - [Dr. Ryan McAlpin]({BASE}dr-ryan-mcalpin.html): biography and education
-- [Patients]({BASE}patients.html): forms, payments, 7 AM appointments, infection control
+- [Patients]({BASE}patients.html): requesting a time, payments, 7 AM appointments, infection control
 - [Reviews]({BASE}reviews.html): Google reviews and website testimonials, verbatim
 - [Contact]({BASE}contact.html): phone, email, map, appointment request, FAQ
 ''')
