@@ -1,0 +1,43 @@
+# McAlpin Dental Group
+> Family dental practice (General · Cosmetic · Implant Dentistry) led by Dr. Ryan McAlpin in Orange Park, Florida. Rated 5.0 from 262 Google reviews (November 2026). The practice says it has served Orange Park and surrounding areas for over 30 years.
+
+- Address: 1563 Kingsley Ave, Suite 107, Orange Park, FL 32073 (Kingsley on the Hill office park, between Park Ave. and Blanding Blvd., minutes from I-295)
+- Phone: (904) 269-1048
+- Email: mcalpindental@gmail.com
+- Hours: not published; call to confirm. The practice advertises 7 AM appointments.
+- Patients: private patients and families; veterans through the Department of Veterans Affairs (VA)
+- Payments: secure online payment (https://bestcardteam.com/Payments/?Profile=mcalpindentalWEB); touchless pay (Apple Pay, contactless) in office
+- Google Maps: https://www.google.com/maps/place/McAlpin+Dental+Group/@30.1660592,-81.7296653,17z/data=!4m6!3m5!1s0x88e5c5d22c8e926b:0x159cc33a1a07256c
+- Facebook: https://www.facebook.com/100053518544287
+
+## Dr. Ryan McAlpin
+- Born and raised in Orange Park, FL; Ridgeview High School (2000); Associate of Arts, University of North Florida; University of Florida (2008): bachelor's in Food Science and Human Nutrition and Doctorate of Dental Medicine.
+- Began working in his father's dental practice at 16. Special focus on helping patients overcome dental fears and anxiety. Offers laser dentistry, Invisalign and oral sedation.
+- Past president of the Clay County Dental Society.
+
+## Services (17)
+- Routine Cleanings (Preventive)
+- Non-Surgical Gum Treatments (Preventive)
+- Low-Radiation Digital Radiographs (Preventive)
+- Nitrous Oxide Sedation (Comfort & sedation)
+- Anti-Anxiety Oral Sedation (Comfort & sedation)
+- Fillings (Restorative)
+- Crowns (metal free available) (Restorative)
+- Fixed Bridges (Restorative)
+- Root Canals (Restorative)
+- Extractions (Restorative)
+- Partial and Complete Dentures (Restorative)
+- Implant Retained Prosthesis (Restorative)
+- Veneers (Cosmetic)
+- Teeth Whitening (Cosmetic)
+- Invisalign (Cosmetic)
+- Laser Therapy (Laser & TMJ)
+- TMJ/TMD Therapeutic Botox (Laser & TMJ)
+
+## Pages
+- [Home](https://rgwebd.github.io/mcalpindental-demo/): overview, interactive service arch, reviews
+- [Services](https://rgwebd.github.io/mcalpindental-demo/services.html): all services by category
+- [Dr. Ryan McAlpin](https://rgwebd.github.io/mcalpindental-demo/dr-ryan-mcalpin.html): biography and education
+- [Patients](https://rgwebd.github.io/mcalpindental-demo/patients.html): forms, payments, 7 AM appointments, infection control
+- [Reviews](https://rgwebd.github.io/mcalpindental-demo/reviews.html): Google reviews and website testimonials, verbatim
+- [Contact](https://rgwebd.github.io/mcalpindental-demo/contact.html): phone, email, map, appointment request, FAQ
