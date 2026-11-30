@@ -72,7 +72,7 @@ $$('.dent').forEach(d=>{
 });
 // breathing orb
 $$('.orb').forEach(o=>{
-  const btn=o.parentElement.querySelector('[data-breathe]'),l=$('.lbl',o);let run=false,tm=null;
+  const btn=(o.closest('.breathe')||document).querySelector('[data-breathe]'),l=$('.lbl',o);let run=false,tm=null;
   const steps=[['inhale','Breathe in',4000],['hold','Hold',4000],['exhale','Breathe out',6000]];
   const step=k=>{if(!run)return;const [c,t,ms]=steps[k];o.classList.remove('inhale','hold','exhale');o.classList.add(c);l.innerHTML=t+'<small>'+(ms/1000)+' seconds</small>';tm=setTimeout(()=>step((k+1)%3),ms)};
   btn&&btn.addEventListener('click',()=>{run=!run;btn.setAttribute('aria-pressed',run);btn.querySelector('span').textContent=run?'Pause':'Start a 14-second breath';clearTimeout(tm);if(run)step(0);else{o.classList.remove('inhale','hold','exhale');l.innerHTML='Ready?<small>tap start</small>'}});

@@ -234,7 +234,7 @@ rv_slides=''.join(f'<div class="sl"><blockquote>{e(t)}</blockquote><div class="w
 home=f'''
 <section class="hero"><div class="aur" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="giant" aria-hidden="true">smile</div>
 <div class="wrap hero-g"><div>
-<div class="kick">Family dentistry · Orange Park, FL</div>
+<div class="kick">Family dentistry · Orange Park</div>
 <h1><span class="ln"><span>Calm, caring</span></span><span class="ln"><span>dentistry for</span></span><span class="ln"><span><em class="a">the whole family.</em></span></span></h1>
 <p class="lead">Dr. Ryan McAlpin and his team provide comprehensive dentistry in a professional, friendly and comfortable manner. McAlpin Dental has cared for Orange Park and the surrounding areas for over 30 years.</p>
 <div class="trust"><a class="chip" href="reviews.html">{stars(5.0)} {RATING} · {NREV} Google reviews</a><span class="chip"><span class="dot" aria-hidden="true"></span>Now offering 7 AM appointments</span></div>
@@ -271,11 +271,11 @@ home=f'''
 <div class="rv" data-r><div class="vp"><div class="tk">{rv_slides}</div></div><div class="ctl"><button class="prev" aria-label="Previous review">←</button><button class="next" aria-label="Next review">→</button><div class="dots"></div><a href="reviews.html" style="margin-left:auto;font-weight:750;color:var(--blue)">All reviews →</a></div></div></div></section>
 
 <section class="sec"><div class="wrap"><div class="kick" data-r>Explore</div><h2 data-r>Get to know <em class="a">McAlpin Dental.</em></h2>
-<div class="grid4" style="margin-top:34px">
-<a class="tz" href="dr-ryan-mcalpin.html" data-r>{pic('dr-ryan-portrait','Portrait of Dr. Ryan McAlpin in gray scrubs')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Meet the doctor</span><h3>Dr. Ryan McAlpin</h3><p>UF-trained, Orange Park born and raised.</p><span class="go">Read his story →</span></div></a>
-<a class="tz" href="patients.html" data-r>{pic('suite-107-lobby','The waiting area at Suite 107 with an octagonal mirror, a potted palm and the suite door')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Patients</span><h3>Forms &amp; payments</h3><p>Print forms ahead and pay online.</p><span class="go">Patient info →</span></div></a>
-<a class="tz gfx" href="reviews.html" data-r><div class="big">{RATING}{stars(5.0)}</div><div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Reviews</span><h3>{NREV} Google reviews</h3><p>Plus 12 testimonials from their site.</p><span class="go">Read them →</span></div></a>
-<a class="tz" href="contact.html" data-r>{pic('kingsley-sign','The Kingsley on the Hill office park sign listing McAlpin Dental')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Visit</span><h3>Find Suite 107</h3><p>Kingsley Ave, between Park Ave. and Blanding Blvd.</p><span class="go">Map &amp; directions →</span></div></a>
+<div class="grid4 tzs" style="margin-top:34px" data-r>
+<a class="tz" href="dr-ryan-mcalpin.html">{pic('dr-ryan-portrait','Portrait of Dr. Ryan McAlpin in gray scrubs')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Meet the doctor</span><h3>Dr. Ryan McAlpin</h3><p>UF-trained, Orange Park born and raised.</p><span class="go">Read his story →</span></div></a>
+<a class="tz" href="patients.html">{pic('suite-107-lobby','The waiting area at Suite 107 with an octagonal mirror, a potted palm and the suite door')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Patients</span><h3>Forms &amp; payments</h3><p>Print forms ahead and pay online.</p><span class="go">Patient info →</span></div></a>
+<a class="tz gfx" href="reviews.html"><div class="big">{RATING}{stars(5.0)}</div><div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Reviews</span><h3>{NREV} Google reviews</h3><p>Plus 12 testimonials from their site.</p><span class="go">Read them →</span></div></a>
+<a class="tz" href="contact.html">{pic('kingsley-sign','The Kingsley on the Hill office park sign listing McAlpin Dental')}<div class="in"><span class="src" style="background:rgba(255,255,255,.15);color:#fff">Visit</span><h3>Find Suite 107</h3><p>Kingsley Ave, between Park Ave. and Blanding Blvd.</p><span class="go">Map &amp; directions →</span></div></a>
 </div></div></section>
 {ctaband('Come see the <em class="a">McAlpin Dental difference.</em>','Call the office or send a request with your preferred days and time. The team will get back to you to confirm availability.')}
 '''
@@ -315,8 +315,8 @@ dr=phero('Meet the doctor','Dr. Ryan <em class="a">McAlpin</em>','Born and raise
 </div>
 <div class="tl" aria-label="Education and career milestones"><span class="bar" aria-hidden="true"></span>
 <div class="st" data-n="16"><h3>First job in dentistry</h3><p>Starts working in his father’s dental practice at age 16.</p></div>
-<div class="st" data-n="00"><h3>Ridgeview High School</h3><p>Graduates in 2000, then earns an Associate of Arts at the University of North Florida.</p></div>
-<div class="st" data-n="08"><h3>University of Florida</h3><p>Graduates in 2008 with a bachelor’s in Food Science and Human Nutrition and a Doctorate of Dental Medicine.</p></div>
+<div class="st" data-n="’00"><h3>Ridgeview High School</h3><p>Graduates in 2000, then earns an Associate of Arts at the University of North Florida.</p></div>
+<div class="st" data-n="’08"><h3>University of Florida</h3><p>Graduates in 2008 with a bachelor’s in Food Science and Human Nutrition and a Doctorate of Dental Medicine.</p></div>
 <div class="st" data-n="★"><h3>Community leader</h3><p>Past president of the Clay County Dental Society; supports local organizations and foundations benefiting local schools.</p></div>
 </div></div></div></section>
 <section class="sec dark"><div class="grain" aria-hidden="true"></div><div class="wrap grid2"><div data-r="left"><div class="kick">Outside the office</div><h2>A busy, <em class="a">happy household.</em></h2><p class="lead">Dr. Ryan enjoys spending time with his wife, Jessica, and their two children. In his free time he enjoys golfing, playing soccer and traveling with his family.</p></div>
